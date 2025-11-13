@@ -4,14 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Secure Checkout</title>
+    <script>
+      // Auto-submit the form after rendering
+      function submitForm() {
+        document.getElementById('cybersourceForm').submit();
+      }
+      window.onload = submitForm;
+    </script>
   </head>
   <body>
-    <h1>Secure Checkout</h1>
-    <form action="<%= actionUrl %>" method="post">
+    <h1>Redirecting to Cybersource...</h1>
+    <form id="cybersourceForm" action="<%= actionUrl %>" method="post">
       <% for (let key in fields) { %>
-      <input type="hidden" name="<%= key %>" value="<%= fields[key] %>" />
+        <input type="hidden" name="<%= key %>" value="<%= fields[key] %>" />
       <% } %>
-      <button type="submit">Pay Now</button>
     </form>
   </body>
 </html>
